@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V6.41",
-  "generatedAt": "2026-10-10T15:44:25.776Z",
+  "version": "V6.42",
+  "generatedAt": "2026-10-11T11:31:50.521Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
@@ -261,7 +261,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 4,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "mountain-house-2",
@@ -474,7 +476,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 1,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "starter-survival",
@@ -565,7 +569,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 5,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "survive-to-glory",
@@ -869,7 +875,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 6,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "ultimate-survival-base-java",
@@ -1086,7 +1094,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 2,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "ultimate-survival-base-bedrock",
@@ -1303,7 +1313,9 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 3,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     },
     {
       "id": "village-base",
@@ -1515,13 +1527,15 @@ window.RESCO_SITE_DATA = {
       ],
       "latestRank": 7,
       "mods": [],
-      "optionalMods": []
+      "optionalMods": [],
+      "datapacks": [],
+      "resourcePacks": []
     }
   ],
   "devUpdates": [
     {
       "id": "post-mv26kn0hmyvkh",
-      "title": "Coming Soon",
+      "title": "Coming Soon 👀",
       "date": "2026-10-10",
       "status": "Published",
       "type": "Announcements",
@@ -1532,16 +1546,16 @@ window.RESCO_SITE_DATA = {
       ],
       "featuredImage": "assets/images/generated/devupdate-1-featured-1.webp",
       "summary": "",
-      "body": "A brand new map is coming....\nTake a first look at the attached screenshot!\n\nMore information soon!",
+      "body": "A brand new map is coming....\nTake a first look at the attached screenshot!\n\nMore information soon! 👀\nIn the meantime follow me on Youtube and Planet Minecraft!\n\nP.S. - Image attached is taken with shaders enabled.",
       "images": [],
       "videos": [],
       "links": [],
       "pinned": false,
-      "order": 2
+      "order": 4
     },
     {
       "id": "post-mux4y1req7qo4",
-      "title": "NEW WEBSITE NOW LIVE!",
+      "title": "New Website Now Live!",
       "date": "2026-10-06",
       "status": "Published",
       "type": "Announcements",
@@ -1569,7 +1583,7 @@ window.RESCO_SITE_DATA = {
         }
       ],
       "pinned": false,
-      "order": 4,
+      "order": 6,
       "labels": [
         "Announcements",
         "Website"
