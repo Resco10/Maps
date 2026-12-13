@@ -16,3 +16,5 @@ document.querySelectorAll('[data-dev-filter]').forEach(btn=>btn.addEventListener
   document.querySelectorAll('[data-dev-filter]').forEach(x=>x.classList.toggle('active',x===btn));
   document.querySelectorAll('[data-dev-labels]').forEach(post=>{post.hidden=f!=='All'&&!String(post.dataset.devLabels||'').split('|').includes(f)});
 }));
+
+(()=>{const root=document.documentElement,button=document.querySelector('.christmas-toggle');if(!button)return;const key='resco-christmas-mode';let enabled=root.dataset.christmas==='on';function apply(){root.dataset.christmas=enabled?'on':'off';button.setAttribute('aria-pressed',String(enabled));button.title=enabled?'Turn Christmas decorations off':'Turn Christmas decorations on';}apply();button.addEventListener('click',()=>{enabled=!enabled;apply();try{localStorage.setItem(key,enabled?'on':'off')}catch(_){}if(window.parent!==window)parent.postMessage({type:'resco-christmas-preview',enabled},'*')});})();
