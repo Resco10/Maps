@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V6.43",
-  "generatedAt": "2026-12-13T23:25:09.972Z",
+  "version": "V6.44",
+  "generatedAt": "2026-12-14T12:13:03.562Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
@@ -1535,7 +1535,7 @@ window.RESCO_SITE_DATA = {
   "devUpdates": [
     {
       "id": "post-mxmgrps67xalq",
-      "title": "DevUpdate - New Project News👀",
+      "title": "DevUpdate - New Project News 👀",
       "date": "2026-12-13",
       "status": "Published",
       "type": "Announcements",
@@ -1545,14 +1545,8 @@ window.RESCO_SITE_DATA = {
         "Sneak Peaks"
       ],
       "featuredImage": "assets/images/generated/devupdate-1-featured-1.webp",
-      "body": "Another sneakpeak into our next project...\nAn all new survival map, built entirely in survival mode! \nComing very soon! Stay tuned!",
-      "images": [
-        {
-          "id": "img-mxmgykktynzgu",
-          "url": "assets/images/generated/devupdate-1-image-1-2.webp",
-          "caption": "2026-12-14_00.22.16"
-        }
-      ],
+      "body": "Another sneakpeak into our next project...\nAn all new survival map, built entirely in survival mode!\nComing very soon! Stay tuned!",
+      "images": [],
       "videos": [],
       "links": [],
       "pinned": false,
@@ -1569,7 +1563,7 @@ window.RESCO_SITE_DATA = {
         "Development",
         "Sneak Peaks"
       ],
-      "featuredImage": "assets/images/generated/devupdate-2-featured-3.webp",
+      "featuredImage": "assets/images/generated/devupdate-2-featured-2.webp",
       "summary": "",
       "body": "A brand new map is coming....\nTake a first look at the attached screenshot!\n\nMore information soon! 👀\nIn the meantime follow me on Youtube and Planet Minecraft!\n\nP.S. - Image attached is taken with shaders enabled.",
       "images": [],
@@ -1584,18 +1578,18 @@ window.RESCO_SITE_DATA = {
       "date": "2026-10-06",
       "status": "Published",
       "type": "Announcements",
-      "featuredImage": "assets/images/generated/devupdate-3-featured-4.webp",
+      "featuredImage": "assets/images/generated/devupdate-3-featured-3.webp",
       "summary": "New Website for my maps is now available!",
       "body": "Introducing, RESCO!\nMy all new website to find all my maps is now available! \nCheck it out in the screenshots below and also explore the rest via the link!\n\nThank You and enjoy!",
       "images": [
         {
           "id": "img-mux6ijejgjh1f",
-          "url": "assets/images/generated/devupdate-3-image-1-5.webp",
+          "url": "assets/images/generated/devupdate-3-image-1-4.webp",
           "caption": "Java Edition Maps Page"
         },
         {
           "id": "img-mux6is19xnjw4",
-          "url": "assets/images/generated/devupdate-3-image-2-6.webp",
+          "url": "assets/images/generated/devupdate-3-image-2-5.webp",
           "caption": "Bedrock Edition Maps Page"
         }
       ],
