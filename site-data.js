@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V6.46",
-  "generatedAt": "2026-12-14T17:14:23.895Z",
+  "version": "V6.47",
+  "generatedAt": "2026-12-15T18:32:54.548Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
