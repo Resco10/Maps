@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V6.47",
-  "generatedAt": "2026-12-15T18:32:54.548Z",
+  "version": "V6.48",
+  "generatedAt": "2026-12-16T22:25:49.973Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
@@ -9,6 +9,8 @@ window.RESCO_SITE_DATA = {
     "devUpdatesMode": "live",
     "homepageHeading": "Explore RESCO",
     "homepageIntro": "This is the home of my Minecraft projects. Explore maps for Java and Bedrock Edition, check their changelogs, see screenshots and videos, and follow how each project has grown over time.",
+    "homepageHeroTitle": "The RESCO Collection",
+    "homepageDevelopmentCount": 1,
     "latestMapsCount": 3,
     "homepageFeaturedMap": "",
     "aboutStory": "It all started back in 2020 during the pandemic. That summer, I came across a Minecraft map that someone had created years earlier, and it gave me the idea to completely revamp the build in my own way. That project became Mountain House, the first map I ever uploaded.\n\nI had made other builds before then, but Mountain House was the first one I actually released publicly. From there, I kept creating new maps for both Minecraft Java Edition and Bedrock Edition, often with the help of friends along the way.\n\nSince then, the projects have continued to grow through new maps, updates, improvements and new ideas including Survive to Glory, Starter Survival, Ultimate Survival Base and Mountain House 2. This website brings them all together in one place.",
