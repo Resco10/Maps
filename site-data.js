@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V6.5",
-  "generatedAt": "2026-12-16T22:46:39.995Z",
+  "version": "V7",
+  "generatedAt": "2026-12-16T22:59:46.885Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
@@ -376,12 +376,12 @@ window.RESCO_SITE_DATA = {
           {
             "id": "vid-1",
             "url": "https://www.youtube.com/watch?v=-Kg0GtNAHtQ",
-            "title": ""
+            "title": "Mountain House 2 - Official Release Trailer"
           },
           {
             "id": "vid-2",
             "url": "https://www.youtube.com/watch?v=7GH30rVeDyU",
-            "title": ""
+            "title": "Mountain House 2 - The Farm District - Official Showcase Trailer"
           }
         ]
       },
@@ -970,12 +970,12 @@ window.RESCO_SITE_DATA = {
           {
             "id": "vid-1",
             "url": "https://www.youtube.com/watch?v=NXanYrGeG98",
-            "title": ""
+            "title": "Ultimate Survival Base - Official Release Trailer"
           },
           {
             "id": "vid-2",
             "url": "https://www.youtube.com/watch?v=lso1yAXr2ns",
-            "title": ""
+            "title": "Ultimate Survival Base - UPDATE 2.0 - Official Trailer"
           }
         ]
       },
@@ -1189,12 +1189,12 @@ window.RESCO_SITE_DATA = {
           {
             "id": "vid-1",
             "url": "https://www.youtube.com/watch?v=NXanYrGeG98",
-            "title": ""
+            "title": "Ultimate Survival Base - Official Release Trailer"
           },
           {
             "id": "vid-2",
             "url": "https://www.youtube.com/watch?v=lso1yAXr2ns",
-            "title": ""
+            "title": "Ultimate Survival Base - UPDATE 2.0 - Official Trailer"
           }
         ]
       },

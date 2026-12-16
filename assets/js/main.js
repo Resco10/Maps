@@ -63,3 +63,89 @@ document.querySelectorAll('[data-dev-filter]').forEach(btn=>btn.addEventListener
   reduced.addEventListener?.('change',e=>{if(e.matches){paused=true;generation++;clearTimeout(timer);paintButton();}});
   load(photos[1]);paintButton();schedule();
 });
+
+;document.querySelectorAll('.map-media-gallery').forEach(gallery=>{
+ const host=gallery.parentElement,dialog=host.querySelector('.map-media-modal'),stage=gallery.querySelector('.map-media-stage'),strip=gallery.querySelector('.map-media-thumbs'),items=[...gallery.querySelectorAll('.map-media-thumb')],prev=gallery.querySelector('.map-media-prev'),next=gallery.querySelector('.map-media-next'),expand=gallery.querySelector('.map-media-expand'),caption=gallery.querySelector('.map-media-caption'),counter=gallery.querySelector('.map-media-counter'),watch=gallery.querySelector('.map-media-watch');
+ if(!items.length||!stage)return;
+ let index=0,expandedByDialog=false,touchStart=null;
+ const reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const scrollSelected=btn=>{
+  if(strip.hidden)return;
+  const left=btn.offsetLeft,right=left+btn.offsetWidth;
+  if(left<strip.scrollLeft)strip.scrollTo({left:Math.max(0,left-8),behavior:reduced?'auto':'smooth'});
+  else if(right>strip.scrollLeft+strip.clientWidth)strip.scrollTo({left:Math.max(0,right-strip.clientWidth+8),behavior:reduced?'auto':'smooth'});
+ };
+ const select=indexTo=>{
+  const target=(indexTo+items.length)%items.length;if(target===index)return;
+  const selected=items[target],{mediaKind:kind,mediaSrc:src,mediaCaption:label,mediaWatch:url}=selected.dataset;
+  if(!src)return;
+  index=target;
+  const visual=document.createElement(kind==='video'?'iframe':'img');
+  // Removing the previous iframe destroys its player and stops playback.
+  if(kind==='video'){
+   visual.src=src;visual.title=label;visual.allow='accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share';visual.allowFullscreen=true;
+  }else{
+   visual.className='map-media-image';visual.src=src;visual.alt=label;visual.decoding='async';
+  }
+  stage.dataset.kind=kind;stage.replaceChildren(visual);
+  caption.textContent=label;counter.textContent=(index+1)+' / '+items.length+' · '+(kind==='video'?'Video':'Screenshot');
+  watch.hidden=kind!=='video';if(url)watch.href=url;
+  items.forEach((item,i)=>{item.classList.toggle('is-selected',i===index);item.setAttribute('aria-pressed',String(i===index));});
+  scrollSelected(selected);
+ };
+ const syncExpand=()=>{
+  const active=document.fullscreenElement===gallery||expandedByDialog;
+  expand.setAttribute('aria-label',active?'Close expanded gallery':'Expand gallery');expand.title=active?'Close expanded gallery':'Expand gallery';
+  expand.querySelector('span').textContent=active?'×':'⛶';
+ };
+ function dialogFallback(){
+  if(!dialog?.showModal)return;
+  // Native fullscreen can be blocked inside the sandboxed editor preview.
+  // Move the existing gallery rather than creating duplicate controls or players.
+  dialog.appendChild(gallery);expandedByDialog=true;
+  try{dialog.showModal();syncExpand();expand.focus();}catch(_){host.insertBefore(gallery,dialog);expandedByDialog=false;syncExpand();}
+ }
+ async function toggleExpand(){
+  if(expandedByDialog){dialog.close();return;}
+  if(document.fullscreenElement===gallery){await document.exitFullscreen().catch(()=>{});return;}
+  if(gallery.requestFullscreen){try{await gallery.requestFullscreen();syncExpand();return;}catch(_){}}
+  dialogFallback();
+ }
+ prev.addEventListener('click',()=>select(index-1));next.addEventListener('click',()=>select(index+1));
+ items.forEach((item,i)=>item.addEventListener('click',()=>select(i)));
+ expand.addEventListener('click',()=>{void toggleExpand();});
+ document.addEventListener('fullscreenchange',syncExpand);
+ dialog?.addEventListener('close',()=>{if(!expandedByDialog)return;host.insertBefore(gallery,dialog);expandedByDialog=false;syncExpand();expand.focus();scrollSelected(items[index]);});
+ gallery.addEventListener('keydown',e=>{if(e.altKey||e.ctrlKey||e.metaKey||e.shiftKey)return;if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();select(index+(e.key==='ArrowLeft'?-1:1));}});
+ stage.addEventListener('pointerdown',e=>{if(e.pointerType==='touch'&&stage.dataset.kind==='image')touchStart={x:e.clientX,y:e.clientY,id:e.pointerId};});
+ stage.addEventListener('pointercancel',()=>touchStart=null);
+ stage.addEventListener('pointerup',e=>{if(!touchStart||touchStart.id!==e.pointerId)return;const dx=e.clientX-touchStart.x,dy=e.clientY-touchStart.y;touchStart=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3)select(index+(dx<0?1:-1));});
+
+ // Mouse drag scroll: preserve a normal click when movement stays below threshold.
+ let drag=null,suppressThumbnailClick=false;
+ strip.addEventListener('pointerdown',e=>{
+  suppressThumbnailClick=false;
+  if(e.pointerType!=='mouse'||e.button!==0||strip.scrollWidth<=strip.clientWidth)return;
+  drag={id:e.pointerId,x:e.clientX,left:strip.scrollLeft,moved:false};
+ });
+ const dragMove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const delta=e.clientX-drag.x;
+  if(!drag.moved&&Math.abs(delta)<5)return;
+  if(!drag.moved){drag.moved=true;strip.classList.add('is-dragging');try{strip.setPointerCapture(e.pointerId);}catch(_){}}
+  e.preventDefault();strip.scrollLeft=drag.left-delta*1.5;
+ };
+ const dragEnd=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const {moved,id}=drag;drag=null;strip.classList.remove('is-dragging');
+  if(moved){suppressThumbnailClick=true;try{if(strip.hasPointerCapture(id))strip.releasePointerCapture(id);}catch(_){}}
+ };
+ window.addEventListener('pointermove',dragMove,{passive:false});
+ window.addEventListener('pointerup',dragEnd);
+ window.addEventListener('pointercancel',dragEnd);
+ strip.addEventListener('lostpointercapture',dragEnd);
+ window.addEventListener('blur',()=>{drag=null;strip.classList.remove('is-dragging');});
+ strip.addEventListener('dragstart',e=>e.preventDefault());
+ strip.addEventListener('click',e=>{if(suppressThumbnailClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressThumbnailClick=false;}},true);
+ syncExpand();
+});
