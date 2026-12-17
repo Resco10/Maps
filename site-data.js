@@ -1,6 +1,6 @@
 window.RESCO_SITE_DATA = {
-  "version": "V7.1",
-  "generatedAt": "2026-12-16T23:04:34.156Z",
+  "version": "V7.2",
+  "generatedAt": "2026-12-17T16:31:33.924Z",
   "settings": {
     "siteName": "RESCO",
     "siteSubtitle": "Minecraft maps & projects.",
@@ -87,7 +87,9 @@ window.RESCO_SITE_DATA = {
             "caption": "Animal Pens"
           }
         ],
-        "videos": []
+        "videos": [],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -179,7 +181,9 @@ window.RESCO_SITE_DATA = {
                 "Updated map to Minecraft 1.21.11."
               ]
             }
-          ]
+          ],
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-2",
@@ -202,60 +206,34 @@ window.RESCO_SITE_DATA = {
                 "Updated map to 1.18.2."
               ]
             }
-          ]
-        },
-        {
-          "id": "change-3",
-          "version": "Update V1.5",
-          "date": "1 December 2021",
-          "sections": [
-            {
-              "id": "sec-1",
-              "title": "Fixes",
-              "items": [
-                "Updated map to 1.18."
-              ]
-            }
-          ]
-        },
-        {
-          "id": "change-4",
-          "version": "Update V1.4",
-          "date": "23 June 2021",
-          "sections": [
-            {
-              "id": "sec-1",
-              "title": "Fixes",
-              "items": [
-                "Fixed Nether generation."
-              ]
-            }
-          ]
+          ],
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-5",
-          "version": "Update V1.3",
-          "date": "23 June 2021",
+          "version": "Update V1.2",
+          "date": "19 April 2022",
           "sections": [
             {
               "id": "sec-1",
               "title": "Fixes",
               "items": [
-                "Updated map to 1.17.1."
+                "Updated map to 1.18.2"
               ]
             }
           ]
         },
         {
-          "id": "change-6",
-          "version": "Update V1.2",
-          "date": "13 June 2021",
+          "id": "change-mxrrigyrz6i27",
+          "version": "Update V1.1",
+          "date": "1 December 2021",
           "sections": [
             {
-              "id": "sec-1",
+              "id": "sec-mxrrigyrkjfon",
               "title": "Fixes",
               "items": [
-                "Updated map to 1.17."
+                "Updated map to 1.18"
               ]
             }
           ]
@@ -265,7 +243,9 @@ window.RESCO_SITE_DATA = {
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2020",
+      "releaseDate": "2020-06-10"
     },
     {
       "id": "mountain-house-2",
@@ -383,7 +363,9 @@ window.RESCO_SITE_DATA = {
             "url": "https://www.youtube.com/watch?v=7GH30rVeDyU",
             "title": "Mountain House 2 - The Farm District - Official Showcase Trailer"
           }
-        ]
+        ],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -448,7 +430,7 @@ window.RESCO_SITE_DATA = {
         {
           "id": "change-1",
           "version": "Update V1.1 — The Farm District",
-          "date": "",
+          "date": "July 25th 2026",
           "sections": [
             {
               "id": "sec-1",
@@ -473,14 +455,19 @@ window.RESCO_SITE_DATA = {
                 "New Farm Storage under the farms, with a corridor planned to connect further into the base."
               ]
             }
-          ]
+          ],
+          "timelineMajor": true,
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         }
       ],
       "latestRank": 1,
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2026",
+      "releaseDate": "2026-01-03"
     },
     {
       "id": "starter-survival",
@@ -522,7 +509,9 @@ window.RESCO_SITE_DATA = {
             "caption": "Second Floor"
           }
         ],
-        "videos": []
+        "videos": [],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -557,7 +546,7 @@ window.RESCO_SITE_DATA = {
         {
           "id": "change-1",
           "version": "Update V1.0 — Starter Survival",
-          "date": "",
+          "date": "19 June 2024",
           "sections": [
             {
               "id": "sec-1",
@@ -573,7 +562,9 @@ window.RESCO_SITE_DATA = {
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2022",
+      "releaseDate": "2022-10-30"
     },
     {
       "id": "survive-to-glory",
@@ -665,7 +656,9 @@ window.RESCO_SITE_DATA = {
             "caption": "Main Base Area"
           }
         ],
-        "videos": []
+        "videos": [],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -802,7 +795,7 @@ window.RESCO_SITE_DATA = {
         {
           "id": "change-4",
           "version": "Update 1.2 — Quality of Life Update",
-          "date": "20 July 2021",
+          "date": "21 July 2021",
           "sections": [
             {
               "id": "sec-1",
@@ -845,7 +838,10 @@ window.RESCO_SITE_DATA = {
                 "Added Smoother Font."
               ]
             }
-          ]
+          ],
+          "timelineMajor": true,
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-5",
@@ -879,7 +875,9 @@ window.RESCO_SITE_DATA = {
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2021",
+      "releaseDate": "2021-06-22"
     },
     {
       "id": "ultimate-survival-base-java",
@@ -977,7 +975,9 @@ window.RESCO_SITE_DATA = {
             "url": "https://www.youtube.com/watch?v=lso1yAXr2ns",
             "title": "Ultimate Survival Base - UPDATE 2.0 - Official Trailer"
           }
-        ]
+        ],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -1041,7 +1041,7 @@ window.RESCO_SITE_DATA = {
       "changelog": [
         {
           "id": "change-1",
-          "version": "Update V2 — Ultimate Survival Base",
+          "version": "Update V2",
           "date": "17 December 2025",
           "sections": [
             {
@@ -1076,7 +1076,9 @@ window.RESCO_SITE_DATA = {
                 "The map originated on Bedrock; some converted Java chunks may look unusual."
               ]
             }
-          ]
+          ],
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-2",
@@ -1091,14 +1093,17 @@ window.RESCO_SITE_DATA = {
                 "Removed signs from the white building; iron doors remain."
               ]
             }
-          ]
+          ],
+          "timelineMajor": false
         }
       ],
       "latestRank": 2,
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2024",
+      "releaseDate": "2024-11-23"
     },
     {
       "id": "ultimate-survival-base-bedrock",
@@ -1196,7 +1201,9 @@ window.RESCO_SITE_DATA = {
             "url": "https://www.youtube.com/watch?v=lso1yAXr2ns",
             "title": "Ultimate Survival Base - UPDATE 2.0 - Official Trailer"
           }
-        ]
+        ],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -1260,7 +1267,7 @@ window.RESCO_SITE_DATA = {
       "changelog": [
         {
           "id": "change-1",
-          "version": "Update V2 — Ultimate Survival Base",
+          "version": "Update V2",
           "date": "17 December 2025",
           "sections": [
             {
@@ -1295,7 +1302,10 @@ window.RESCO_SITE_DATA = {
                 "The map originated on Bedrock; some converted Java chunks may look unusual."
               ]
             }
-          ]
+          ],
+          "timelineMajor": true,
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-2",
@@ -1317,7 +1327,9 @@ window.RESCO_SITE_DATA = {
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2024",
+      "releaseDate": "2024-11-23"
     },
     {
       "id": "village-base",
@@ -1419,7 +1431,9 @@ window.RESCO_SITE_DATA = {
             "caption": "Nether Wart Farm in Main House Attic"
           }
         ],
-        "videos": []
+        "videos": [],
+        "timelineImage": "",
+        "timelineImageId": "@map-banner"
       },
       "grid": {
         "visible": true,
@@ -1484,7 +1498,7 @@ window.RESCO_SITE_DATA = {
         {
           "id": "change-1",
           "version": "Update V2.0 — Village Base",
-          "date": "",
+          "date": "11 August 2024",
           "sections": [
             {
               "id": "sec-1",
@@ -1510,12 +1524,15 @@ window.RESCO_SITE_DATA = {
                 "More nature around the village: trees, grass and flowers."
               ]
             }
-          ]
+          ],
+          "timelineMajor": true,
+          "timelineImageId": "@map-banner",
+          "timelineImage": ""
         },
         {
           "id": "change-2",
           "version": "Hotfix V1.1",
-          "date": "",
+          "date": "19 June 2024",
           "sections": [
             {
               "id": "sec-1",
@@ -1524,14 +1541,17 @@ window.RESCO_SITE_DATA = {
                 "Changed certain names on animals with name tags."
               ]
             }
-          ]
+          ],
+          "timelineMajor": false
         }
       ],
       "latestRank": 7,
       "mods": [],
       "optionalMods": [],
       "datapacks": [],
-      "resourcePacks": []
+      "resourcePacks": [],
+      "releaseYear": "2024",
+      "releaseDate": "2024-06-17"
     }
   ],
   "devUpdates": [

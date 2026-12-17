@@ -149,3 +149,42 @@ document.querySelectorAll('[data-dev-filter]').forEach(btn=>btn.addEventListener
  strip.addEventListener('click',e=>{if(suppressThumbnailClick&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppressThumbnailClick=false;}},true);
  syncExpand();
 });
+
+;document.querySelectorAll('.resco-release-history').forEach(section=>{
+ const rail=section.querySelector('.release-timeline-scroll'),controls=section.querySelector('.release-timeline-controls'),prev=section.querySelector('.release-timeline-prev'),next=section.querySelector('.release-timeline-next');
+ if(!rail||!controls||!prev||!next)return;
+ const sync=()=>{
+  const max=Math.max(0,rail.scrollWidth-rail.clientWidth);
+  controls.hidden=max<2;rail.classList.toggle('is-scrollable',max>=2);
+  prev.disabled=rail.scrollLeft<2;next.disabled=rail.scrollLeft>=max-2;
+ };
+ const move=direction=>rail.scrollBy({left:direction*Math.max(160,Math.round(rail.clientWidth*.8)),behavior:window.matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth'});
+ prev.addEventListener('click',()=>move(-1));next.addEventListener('click',()=>move(1));
+ rail.addEventListener('scroll',sync,{passive:true});window.addEventListener('resize',sync);
+ if(typeof ResizeObserver!=='undefined'){const ro=new ResizeObserver(sync);ro.observe(rail);ro.observe(rail.querySelector('.release-years'));}
+ let drag=null,suppress=false;
+ rail.addEventListener('pointerdown',e=>{
+  suppress=false;
+  if(e.pointerType!=='mouse'||e.button!==0||rail.scrollWidth<=rail.clientWidth)return;
+  drag={id:e.pointerId,x:e.clientX,left:rail.scrollLeft,moved:false};
+ });
+ const dragMove=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const delta=e.clientX-drag.x;
+  if(!drag.moved&&Math.abs(delta)<5)return;
+  if(!drag.moved){drag.moved=true;rail.classList.add('is-dragging');try{rail.setPointerCapture(e.pointerId)}catch(_){}}
+  e.preventDefault();rail.scrollLeft=drag.left-delta*1.5;
+ };
+ const dragEnd=e=>{
+  if(!drag||drag.id!==e.pointerId)return;
+  const {id,moved}=drag;drag=null;rail.classList.remove('is-dragging');
+  if(moved){suppress=true;try{if(rail.hasPointerCapture(id))rail.releasePointerCapture(id)}catch(_){}}
+ };
+ window.addEventListener('pointermove',dragMove,{passive:false});
+ window.addEventListener('pointerup',dragEnd);window.addEventListener('pointercancel',dragEnd);
+ rail.addEventListener('lostpointercapture',dragEnd);
+ window.addEventListener('blur',()=>{drag=null;rail.classList.remove('is-dragging')});
+ rail.addEventListener('dragstart',e=>e.preventDefault());
+ rail.addEventListener('click',e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
+ sync();
+});
