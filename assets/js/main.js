@@ -13,8 +13,11 @@ document.addEventListener('click',e=>{if(panel&&!panel.hidden&&!panel.contains(e
 
 document.querySelectorAll('[data-dev-filter]').forEach(btn=>btn.addEventListener('click',()=>{
   const f=btn.dataset.devFilter;
-  document.querySelectorAll('[data-dev-filter]').forEach(x=>x.classList.toggle('active',x===btn));
-  document.querySelectorAll('[data-dev-labels]').forEach(post=>{post.hidden=f!=='All'&&!String(post.dataset.devLabels||'').split('|').includes(f)});
+  document.querySelectorAll('[data-dev-filter]').forEach(x=>{x.classList.toggle('active',x===btn);x.setAttribute('aria-pressed',String(x===btn))});
+  const posts=[...document.querySelectorAll('[data-dev-labels]')];
+  posts.forEach(post=>{post.hidden=f!=='All'&&!String(post.dataset.devLabels||'').split('|').includes(f)});
+  const empty=document.querySelector('.dev-news-empty');
+  if(empty)empty.hidden=!posts.length||posts.some(post=>!post.hidden);
 }));
 
 (()=>{const root=document.documentElement,button=document.querySelector('.christmas-toggle');if(!button)return;const key='resco-christmas-mode';let enabled=root.dataset.christmas==='on';function apply(){root.dataset.christmas=enabled?'on':'off';button.setAttribute('aria-pressed',String(enabled));button.title=enabled?'Turn Christmas decorations off':'Turn Christmas decorations on';}apply();button.addEventListener('click',()=>{enabled=!enabled;apply();try{localStorage.setItem(key,enabled?'on':'off')}catch(_){}if(window.parent!==window)parent.postMessage({type:'resco-christmas-preview',enabled},'*')});})();
@@ -188,3 +191,4 @@ document.querySelectorAll('[data-dev-filter]').forEach(btn=>btn.addEventListener
  rail.addEventListener('click',e=>{if(suppress&&e.detail!==0){e.preventDefault();e.stopImmediatePropagation();suppress=false}},true);
  sync();
 });
+
